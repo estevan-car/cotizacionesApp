@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vertriss - Cotizaciones</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Menú de pestañas -->
+  <nav class="pestanas no-imprimir" id="pestanas">
+    <button type="button" data-vista="cotizar" class="activa">Cotizar</button>
+    <button type="button" data-vista="documentos">Documentos</button>
+    <button type="button" data-vista="catalogo">Servicios</button>
+    <button type="button" data-vista="datos">Mis datos</button>
+  </nav>
+
+  <main class="hoja" id="cotizar">
+    <header>
+      <img src="logo.png" alt="Vertriss" class="logo">
+      <h2 id="titulo">Cotización</h2>
+    </header>
+
+    <!-- Tipo de documento y buscador (no salen en el PDF) -->
+    <section class="no-imprimir barra">
+      <label>Tipo de documento
+        <select id="tipo">
+          <option value="COT">Cotización</option>
+          <option value="CC">Cuenta de cobro</option>
+        </select>
+      </label>
+      <label>Buscar documento
+        <input type="search" id="guardados" list="listaDocs"
+               placeholder="Número o cliente" autocomplete="off">
+        <datalist id="listaDocs"></datalist>
+      </label>
+    </section>
+
+    <!-- Datos generales -->
+    <section class="datos">
+      <label>Número <input type="text" id="numero"></label>
+      <label>Fecha <input type="date" id="fecha"></label>
+      <label>Cliente <input type="text" id="cliente" placeholder="Nombre del cliente"></label>
+      <label>Contacto <input type="text" id="contacto" placeholder="Correo o teléfono"></label>
+    </section>
+
+    <!-- Solo para cuenta de cobro -->
+    <section class="datos" id="cobro" hidden>
+      <label>Cotización de referencia <input type="text" id="origen"></label>
+      <label>Cédula o NIT del cliente <input type="text" id="docCliente"></label>
+      <label>Debe a <input type="text" id="emisor"></label>
+      <label>Cédula de quien cobra <input type="text" id="docEmisor"></label>
+      <label>Forma de pago <input type="text" id="pago" placeholder="Banco, tipo y número de cuenta"></label>
+    </section>
+
+    <!-- Tabla de servicios -->
+    <section class="servicios">
+      <table>
+        <thead>
+          <tr>
+            <th>Servicio</th>
+            <th>Cantidad</th>
+            <th>Precio unitario</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="filas"></tbody>
+      </table>
+
+      <button type="button" id="agregar" class="no-imprimir">+ Agregar servicio</button>
+
+      <p class="total">Total: <strong id="total">$ 0</strong></p>
+
+      <div class="pagos">
+        <label class="no-imprimir">Anticipo (%)
+          <input type="number" id="anticipo" min="0" max="100" value="50">
+        </label>
+        <label class="no-imprimir" id="bloqueCobrar">Qué se cobra
+          <select id="cobrar">
+            <option value="total">El total</option>
+            <option value="anticipo">El anticipo</option>
+            <option value="saldo">El saldo</option>
+          </select>
+        </label>
+        <p id="resumen"></p>
+      </div>
+    </section>
+
+    <section class="condiciones">
+      <label id="bloqueCondiciones">Condiciones
+        <textarea id="condiciones" rows="4">Anticipo del 50% para iniciar. Tiempo de entrega: 15 días hábiles. Cotización válida por 15 días.</textarea>
+      </label>
+      <p id="nota">Este documento es una cotización, no es una factura.</p>
+    </section>
+
+    <footer class="contacto">
+      <span>WhatsApp: 311 373 1178</span>
+      <span>millerestevanvalenciacardona@gmail.com</span>
+      <span>Instagram: @vertriss.co</span>
+      <span>Rionegro, Antioquia</span>
+    </footer>
+
+    <button type="button" id="descargar" class="no-imprimir">Descargar PDF</button>
+    <button type="button" id="guardar" class="no-imprimir">Guardar</button>
+    <button type="button" id="nuevo" class="no-imprimir">Nuevo</button>
+  </main>
+
+  <!-- Catálogo de servicios (no sale en el PDF) -->
+  <section class="hoja documentos no-imprimir oculta" id="catalogo">
+    <h2>Mis servicios</h2>
+    <div class="datos">
+      <label>Servicio <input type="text" id="servNombre"></label>
+      <label>Precio <input type="number" id="servPrecio" min="0"></label>
+    </div>
+    <button type="button" id="guardarServicio">Guardar servicio</button>
+    <div class="tabla">
+      <table>
+        <thead>
+          <tr><th>Servicio</th><th>Precio</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="listaCatalogo"></tbody>
+      </table>
+    </div>
+    <datalist id="listaServicios"></datalist>
+  </section>
+
+  <section class="hoja documentos no-imprimir oculta" id="datos">
+    <!-- Se escriben una vez y se llenan solos en las cuentas de cobro -->
+    <h2>Mis datos</h2>
+    <div class="datos">
+      <label>Mi nombre <input type="text" id="miNombre"></label>
+      <label>Mi cédula <input type="text" id="miCedula"></label>
+      <label>Mi forma de pago <input type="text" id="miPago" placeholder="Banco, tipo y número de cuenta"></label>
+    </div>
+    <button type="button" id="guardarDatos">Guardar mis datos</button>
+  </section>
+
+  <!-- Documentos guardados (no salen en el PDF) -->
+  <section class="hoja documentos no-imprimir oculta" id="documentos">
+    <h2>Mis documentos</h2>
+
+    <!-- Copia de seguridad -->
+    <button type="button" id="exportar">Exportar copia</button>
+    <button type="button" id="importar">Importar copia</button>
+    <input type="file" id="archivo" accept=".json" hidden>
+      <h3>Cotizaciones</h3>
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr><th>Número</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="listaCOT"></tbody>
+        </table>
+      </div>
+      <h3>Cuentas de cobro</h3>
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr><th>Número</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="listaCC"></tbody>
+        </table>
+      </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

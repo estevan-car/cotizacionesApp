@@ -1,0 +1,287 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+
+/* ===== 1. COLORES DE LA MARCA ===== */
+:root {
+  --noche: #05070f;
+  --marino: #1a2542;
+  --azul: #2563ff;
+  --azul-claro: #eaf0ff;
+  --texto: #151a2b;
+  --gris: #66708a;
+  --borde: #dfe4f0;
+  --fondo-campo: #f7f9fd;
+  --rojo: #d92d4a;
+}
+
+/* ===== 2. BASE ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 16px;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(37, 99, 255, 0.45), transparent 60%),
+    var(--noche) fixed;
+  font-family: "Outfit", system-ui, sans-serif;
+  color: var(--texto);
+}
+
+.hoja {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 36px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Menú de pestañas */
+.pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 880px;
+  margin: 0 auto 20px;
+}
+
+.pestanas button {
+  margin: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.pestanas button.activa { background: var(--azul); border-color: var(--azul); }
+
+/* Solo oculta en pantalla: el PDF siempre sale de "Cotizar" */
+@media screen {
+  .oculta { display: none; }
+}
+
+h2 { margin: 0 0 20px; font-size: 22px; color: var(--marino); }
+h3 {
+  margin: 28px 0 10px;
+  padding-left: 10px;
+  border-left: 4px solid var(--azul);
+  font-size: 17px;
+  color: var(--marino);
+}
+
+/* ===== 3. ENCABEZADO ===== */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  padding: 22px 28px;
+  background: linear-gradient(120deg, var(--marino) 55%, #1e3a8f);
+  border-bottom: 4px solid var(--azul);
+  border-radius: 14px;
+}
+
+.logo { width: 250px; max-width: 100%; }
+
+header h2 {
+  margin: 0;
+  color: white;
+  font-size: 20px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ===== 4. FORMULARIOS ===== */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--azul-claro);
+  border-radius: 12px;
+}
+
+.barra label { flex: 1; min-width: 200px; }
+
+.datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+/* Datos del documento en dos columnas */
+main .datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#cobro { margin-top: 16px; }
+
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gris);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--fondo-campo);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--texto);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.barra input, .barra select { background: white; }
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(37, 99, 255, 0.2);
+}
+
+textarea { resize: vertical; }
+
+/* ===== 5. TABLAS ===== */
+.servicios { margin-top: 32px; }
+.servicios, .tabla { overflow-x: auto; }
+.tabla { margin-top: 16px; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+
+th {
+  padding: 12px 10px;
+  background: var(--marino);
+  color: white;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+th:first-child { border-radius: 10px 0 0 10px; }
+th:last-child { border-radius: 0 10px 10px 0; }
+
+td { padding: 10px; border-bottom: 1px solid var(--borde); }
+td input { min-width: 80px; }
+tbody tr:hover { background: var(--fondo-campo); }
+
+/* ===== 6. TOTALES ===== */
+.total {
+  margin: 20px 0 12px auto;
+  width: fit-content;
+  padding: 12px 22px;
+  background: var(--azul-claro);
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.total strong { margin-left: 10px; font-size: 26px; color: var(--azul); }
+
+.pagos { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.pagos label { width: 200px; }
+#resumen { margin: 0; text-align: right; white-space: pre-line; font-weight: 600; }
+
+.condiciones { margin-top: 28px; }
+#nota { font-size: 13px; color: var(--gris); }
+
+/* ===== 7. BOTONES ===== */
+button {
+  margin: 12px 8px 0 0;
+  padding: 11px 20px;
+  background: var(--azul);
+  border: 1px solid var(--azul);
+  border-radius: 999px;
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 255, 0.3);
+}
+
+button:focus-visible { outline: 3px solid var(--marino); outline-offset: 2px; }
+
+/* Botones secundarios: solo borde */
+#agregar, #nuevo, #importar, [data-accion="Editar"] {
+  background: white;
+  color: var(--azul);
+}
+
+/* Botones de borrar */
+.eliminar, [data-accion="Eliminar"] {
+  background: white;
+  border-color: #f3c3cc;
+  color: var(--rojo);
+}
+
+td button { margin: 2px 4px 2px 0; padding: 7px 14px; font-size: 13px; }
+
+/* ===== 8. PIE DE CONTACTO ===== */
+.contacto {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  margin: 32px 0 8px;
+  padding-top: 14px;
+  border-top: 3px solid var(--azul);
+  font-size: 13px;
+  color: var(--marino);
+}
+
+[hidden] { display: none !important; }
+
+/* ===== 9. CELULAR ===== */
+@media screen and (max-width: 600px) {
+  body { padding: 16px; }
+  .hoja { padding: 18px; }
+  header { padding: 16px; }
+  .logo { width: 200px; }
+  main .datos { grid-template-columns: 1fr; }
+}
+
+/* ===== 10. IMPRESIÓN / PDF ===== */
+@media print {
+  @page { margin: 15mm; }
+
+  /* obliga a imprimir los fondos de color */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body { min-height: 0; padding: 0; background: white; }
+  .hoja { max-width: 100%; padding: 0; border-radius: 0; box-shadow: none; }
+  header { flex-wrap: nowrap; }
+  .datos { grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .no-imprimir,
+  th:last-child,
+  td:last-child { display: none !important; }
+  th:nth-last-child(2) { border-radius: 0 10px 10px 0; }
+
+  input, textarea {
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none !important;
+    resize: none;
+    appearance: textfield;
+  }
+  input::placeholder { color: transparent; }
+  input::-webkit-calendar-picker-indicator,
+  input::-webkit-inner-spin-button { display: none; }
+
+  td input { min-width: 0; }
+  .servicios { margin-top: 24px; overflow: visible; }
+  .contacto { break-inside: avoid; }
+}
